@@ -51,3 +51,41 @@ initial_delay_ms = 1000
 max_delay_ms = 30000
 multiplier = 2.0
 enable_exponential_backoff = true
+
+[calibration]
+enabled = true
+sensor_id = "polar_sensor_001"
+reference_temp = 20.0
+temp_compensation_enabled = true
+temperature_order = 3
+temperature_coeffs = [-0.15, 1.002, 0.001, 0.00001]
+wind_speed_order = 2
+wind_speed_coeffs = [0.02, 0.995, 0.0005]
+pressure_order = 1
+pressure_coeffs = [-0.5, 1.001]
+humidity_order = 2
+humidity_coeffs = [-0.3, 1.005, -0.001]
+
+[queue]
+max_queue_size = 1000
+batch_size = 50
+flush_interval_seconds = 5
+validation_enabled = true
+max_retries = 3
+
+[mapbox]
+enabled = true
+cache_size = 1000
+prerender_zoom_min = 4
+prerender_zoom_max = 12
+tile_expire_minutes = 30
+max_heatmap_points = 10000
+
+[alert_service]
+enabled = true
+max_cpu_percent = 50
+queue_size = 100
+cooldown_seconds = 60
+max_alerts_per_minute = 10
+max_alerts_per_hour = 50
+max_pending_alerts = 50
