@@ -7,6 +7,7 @@ station_longitude = -58.9630
 [influxdb]
 url = "http://localhost:8086"
 database = "polar_environment"
+connection_timeout_seconds = 30
 
 [alerts]
 wind_speed_threshold = 25.0
@@ -17,3 +18,36 @@ pressure_threshold_max = 1050.0
 
 [notifications]
 log_file = "alerts.log"
+
+[filter]
+enable_range_check = true
+enable_zscore_check = true
+enable_iqr_check = true
+enable_moving_average = true
+enable_consecutive_check = true
+auto_correct = true
+history_window_size = 50
+temperature_min = -80.0
+temperature_max = 15.0
+wind_speed_max = 50.0
+pressure_min = 950.0
+pressure_max = 1080.0
+solar_radiation_max = 800.0
+zscore_threshold = 3.0
+moving_average_deviation_threshold = 10.0
+consecutive_anomaly_threshold = 3
+
+[cache]
+database_path = "./data/cache.db"
+max_cache_size = 10000
+evict_oldest_when_full = true
+max_retry_count = 10
+cleanup_interval_hours = 24
+retention_period_hours = 168
+
+[retry]
+max_retries = 5
+initial_delay_ms = 1000
+max_delay_ms = 30000
+multiplier = 2.0
+enable_exponential_backoff = true
