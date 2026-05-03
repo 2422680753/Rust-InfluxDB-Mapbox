@@ -1,0 +1,19 @@
+[collection]
+interval_seconds = 600
+station_name = "南极科考站-长城站"
+station_latitude = -62.2055
+station_longitude = -58.9630
+
+[influxdb]
+url = "http://localhost:8086"
+database = "polar_environment"
+
+[alerts]
+wind_speed_threshold = 25.0
+temperature_threshold_min = -50.0
+temperature_threshold_max = 10.0
+pressure_threshold_min = 980.0
+pressure_threshold_max = 1050.0
+
+[notifications]
+log_file = "alerts.log"
