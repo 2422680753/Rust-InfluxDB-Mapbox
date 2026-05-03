@@ -1,0 +1,91 @@
+[collection]
+interval_seconds = 600
+station_name = "南极科考站-长城站"
+station_latitude = -62.2055
+station_longitude = -58.9630
+
+[influxdb]
+url = "http://localhost:8086"
+database = "polar_environment"
+connection_timeout_seconds = 30
+
+[alerts]
+wind_speed_threshold = 25.0
+temperature_threshold_min = -50.0
+temperature_threshold_max = 10.0
+pressure_threshold_min = 980.0
+pressure_threshold_max = 1050.0
+
+[notifications]
+log_file = "alerts.log"
+
+[filter]
+enable_range_check = true
+enable_zscore_check = true
+enable_iqr_check = true
+enable_moving_average = true
+enable_consecutive_check = true
+auto_correct = true
+history_window_size = 50
+temperature_min = -80.0
+temperature_max = 15.0
+wind_speed_max = 50.0
+pressure_min = 950.0
+pressure_max = 1080.0
+solar_radiation_max = 800.0
+zscore_threshold = 3.0
+moving_average_deviation_threshold = 10.0
+consecutive_anomaly_threshold = 3
+
+[cache]
+database_path = "./data/cache.db"
+max_cache_size = 10000
+evict_oldest_when_full = true
+max_retry_count = 10
+cleanup_interval_hours = 24
+retention_period_hours = 168
+
+[retry]
+max_retries = 5
+initial_delay_ms = 1000
+max_delay_ms = 30000
+multiplier = 2.0
+enable_exponential_backoff = true
+
+[calibration]
+enabled = true
+sensor_id = "polar_sensor_001"
+reference_temp = 20.0
+temp_compensation_enabled = true
+temperature_order = 3
+temperature_coeffs = [-0.15, 1.002, 0.001, 0.00001]
+wind_speed_order = 2
+wind_speed_coeffs = [0.02, 0.995, 0.0005]
+pressure_order = 1
+pressure_coeffs = [-0.5, 1.001]
+humidity_order = 2
+humidity_coeffs = [-0.3, 1.005, -0.001]
+
+[queue]
+max_queue_size = 1000
+batch_size = 50
+flush_interval_seconds = 5
+validation_enabled = true
+max_retries = 3
+
+[mapbox]
+enabled = true
+cache_size = 1000
+prerender_zoom_min = 4
+prerender_zoom_max = 12
+tile_expire_minutes = 30
+max_heatmap_points = 10000
+
+[alert_service]
+enabled = true
+max_cpu_percent = 50
+queue_size = 100
+cooldown_seconds = 60
+max_alerts_per_minute = 10
+max_alerts_per_hour = 50
+max_pending_alerts = 50
